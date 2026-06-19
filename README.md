@@ -1,4 +1,4 @@
-# 📚 NLP Study Assistant
+# NLP Study Assistant
 
 > Asisten belajar personal berbasis AI untuk mata kuliah **Natural Language Processing (NLP)** — dibangun dengan **LangChain**, **LangGraph**, **LangSmith**, dan **RAG (Retrieval-Augmented Generation)**.
 
@@ -139,7 +139,7 @@ Aplikasi akan otomatis terbuka di browser pada alamat `http://localhost:7860`.
 
 ---
 
-## 💡 Contoh Pertanyaan
+## Contoh Pertanyaan
 
 - *"Apa itu Natural Language Processing?"*
 - *"Jelaskan konsep TF-IDF dengan contoh"*
@@ -152,20 +152,19 @@ Aplikasi akan otomatis terbuka di browser pada alamat `http://localhost:7860`.
 
 ## Screenshot
 
-> Tambahkan tangkapan layar aplikasi pada folder `screenshots/` lalu sesuaikan nama file di bawah ini.
 
 **Halaman Utama / Tampilan Chat**
-![Halaman Utama](screenshots/home.png)
+![Halaman Utama](images/home.png)
 
 **Contoh Hasil Jawaban Rag Sistem dan Terminal**
 
-![Contoh Hasil Jawaban Sistem](screenshots/jawabanRAGsistem.png)
-![Contoh Hasil Jawaban Terminal](screenshots/jawabanRAGterminal.png)
+![Contoh Hasil Jawaban Sistem](images/jawabanRAGsistem.png)
+![Contoh Hasil Jawaban Terminal](images/jawabanRAGterminal.png)
 
 
 **Contoh Hasil Jawaban Transformer Sistem dan Terminal**
-![Contoh Hasil Jawaban Sistem](screenshots/jawabanTransformersistem.png)
-![Contoh Hasil Jawaban Terminal](screenshots/jawabanTransformerterminal.png)
+![Contoh Hasil Jawaban Sistem](images/jawabanTransformersistem.png)
+![Contoh Hasil Jawaban Terminal](images/jawabanTransformerterminal.png)
 
 ---
 
