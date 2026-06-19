@@ -1,0 +1,340 @@
+=== NATURAL LANGUAGE PROCESSING (NLP) - KNOWLEDGE BASE ===
+
+--- DEFINISI DAN PENGANTAR NLP ---
+Natural Language Processing (NLP) adalah cabang dari kecerdasan buatan (Artificial Intelligence) yang berfokus pada interaksi antara komputer dan bahasa manusia. NLP memungkinkan komputer untuk memahami, menginterpretasikan, dan menghasilkan teks atau ucapan manusia secara alami.
+
+Tujuan utama NLP adalah menjembatani kesenjangan antara komunikasi manusia dan pemahaman komputer, sehingga komputer dapat memproses bahasa alami secara efisien dan bermakna.
+
+--- TOKENISASI ---
+Tokenisasi adalah proses memecah teks menjadi unit-unit kecil yang disebut token. Token bisa berupa kata, kalimat, atau bahkan karakter. Tokenisasi adalah langkah pertama dalam hampir semua pipeline NLP.
+
+Contoh tokenisasi kata: "Saya belajar NLP" → ["Saya", "belajar", "NLP"]
+Contoh tokenisasi kalimat: Paragraf dipecah menjadi kalimat-kalimat individual.
+
+--- STOPWORD REMOVAL ---
+Stopword adalah kata-kata umum yang dianggap tidak membawa makna signifikan dalam analisis teks, seperti "dan", "atau", "yang", "di", "ke", "dari". Proses menghapus stopword disebut stopword removal.
+
+Tujuan stopword removal adalah mengurangi noise dalam data teks dan meningkatkan efisiensi pemrosesan.
+
+--- STEMMING DAN LEMMATISASI ---
+Stemming adalah proses mereduksi kata ke bentuk dasarnya (stem) dengan menghapus imbuhan. Contoh: "berlari", "berlarian", "berlari-lari" → "lari".
+
+Lemmatisasi adalah proses serupa namun menghasilkan bentuk kamus (lemma) yang valid secara linguistik. Lemmatisasi lebih akurat daripada stemming karena mempertimbangkan konteks kata.
+
+--- BAG OF WORDS (BOW) ---
+Bag of Words adalah model representasi teks yang memperlakukan teks sebagai kumpulan kata tanpa memperhatikan urutan atau tata bahasa. Setiap dokumen direpresentasikan sebagai vektor frekuensi kata.
+
+Kelebihan BOW: sederhana dan mudah diimplementasikan.
+Kekurangan BOW: tidak mempertimbangkan urutan kata dan makna kontekstual.
+
+--- TF-IDF (TERM FREQUENCY - INVERSE DOCUMENT FREQUENCY) ---
+TF-IDF adalah metode pembobotan kata yang mengukur seberapa penting sebuah kata dalam sebuah dokumen relatif terhadap koleksi dokumen (corpus).
+
+TF (Term Frequency): frekuensi kemunculan kata dalam satu dokumen.
+IDF (Inverse Document Frequency): mengukur seberapa umum atau langka sebuah kata di seluruh corpus. Kata yang muncul di banyak dokumen mendapat bobot lebih rendah.
+
+Rumus TF-IDF: TF-IDF = TF × IDF
+
+--- WORD EMBEDDING ---
+Word Embedding adalah representasi kata dalam bentuk vektor berdimensi rendah yang menangkap makna semantik dan hubungan antar kata. Kata-kata dengan makna serupa memiliki vektor yang berdekatan dalam ruang vektor.
+
+Metode populer:
+- Word2Vec: dikembangkan oleh Google, menggunakan neural network untuk belajar representasi kata
+- GloVe (Global Vectors): dikembangkan oleh Stanford, berbasis statistik co-occurrence
+- FastText: dikembangkan oleh Facebook, mempertimbangkan sub-kata (subword)
+
+--- RECURRENT NEURAL NETWORK (RNN) DAN LSTM ---
+RNN adalah jenis neural network yang dirancang untuk data sekuensial seperti teks. RNN memiliki "memori" yang memungkinkan informasi dari langkah sebelumnya mempengaruhi output saat ini.
+
+LSTM (Long Short-Term Memory) adalah varian RNN yang mampu menangkap dependensi jangka panjang dengan mekanisme gate (input gate, forget gate, output gate). LSTM mengatasi masalah vanishing gradient pada RNN standar.
+
+--- TRANSFORMER DAN ATTENTION MECHANISM ---
+Transformer adalah arsitektur neural network revolusioner yang diperkenalkan pada paper "Attention is All You Need" (Vaswani et al., 2017). Transformer menggunakan mekanisme self-attention untuk memproses seluruh sekuens secara paralel.
+
+Self-Attention: memungkinkan model untuk memperhatikan bagian-bagian berbeda dari input secara bersamaan dan menimbang kepentingan setiap bagian.
+
+Multi-Head Attention: menjalankan beberapa operasi attention secara paralel untuk menangkap berbagai aspek hubungan antar kata.
+
+Positional Encoding: karena Transformer memproses kata secara paralel (bukan sekuensial), informasi posisi kata ditambahkan secara eksplisit melalui positional encoding agar model mengetahui urutan kata dalam kalimat.
+
+--- BERT (BIDIRECTIONAL ENCODER REPRESENTATIONS FROM TRANSFORMERS) ---
+BERT adalah model pre-trained berbasis Transformer yang dikembangkan oleh Google. BERT membaca teks secara bidireksional (kiri ke kanan dan kanan ke kiri secara bersamaan), sehingga lebih baik dalam memahami konteks.
+
+Pre-training BERT menggunakan dua tugas:
+1. Masked Language Model (MLM): memprediksi kata yang disembunyikan dalam kalimat
+2. Next Sentence Prediction (NSP): memprediksi apakah dua kalimat berurutan atau tidak
+
+Fine-tuning BERT dapat dilakukan untuk berbagai tugas NLP seperti klasifikasi teks, NER, dan QA.
+
+--- GPT (GENERATIVE PRE-TRAINED TRANSFORMER) ---
+GPT adalah model bahasa generatif berbasis Transformer yang dikembangkan oleh OpenAI. Berbeda dengan BERT, GPT menggunakan arsitektur decoder dan membaca teks secara unidireksional (kiri ke kanan).
+
+GPT dilatih untuk memprediksi kata berikutnya dalam sekuens (Language Modeling). Model GPT-3 memiliki 175 miliar parameter, sedangkan GPT-4 bahkan lebih besar.
+
+--- LARGE LANGUAGE MODEL (LLM) ---
+Large Language Model (LLM) adalah model bahasa berukuran sangat besar yang dilatih pada dataset teks yang sangat besar. LLM mampu melakukan berbagai tugas NLP tanpa fine-tuning khusus (zero-shot) atau dengan sedikit contoh (few-shot).
+
+Contoh LLM populer: GPT-4 (OpenAI), Claude (Anthropic), Gemini (Google), Llama (Meta).
+
+--- NAMED ENTITY RECOGNITION (NER) ---
+Named Entity Recognition (NER) adalah tugas NLP untuk mengidentifikasi dan mengklasifikasikan entitas bernama dalam teks seperti nama orang, organisasi, lokasi, tanggal, dan lainnya.
+
+Contoh: "Budi bekerja di Google di Jakarta" → [Budi: PERSON], [Google: ORG], [Jakarta: LOC]
+
+--- SENTIMENT ANALYSIS ---
+Sentiment Analysis (Analisis Sentimen) adalah tugas NLP untuk mengidentifikasi dan mengekstrak opini atau sentimen dari teks. Biasanya diklasifikasikan sebagai positif, negatif, atau netral.
+
+Aplikasi: analisis ulasan produk, monitoring media sosial, analisis berita.
+
+--- MACHINE TRANSLATION ---
+Machine Translation adalah tugas menerjemahkan teks dari satu bahasa ke bahasa lain secara otomatis. Pendekatan modern menggunakan model Transformer (seperti Google Translate, DeepL).
+
+--- TEXT SUMMARIZATION ---
+Text Summarization adalah tugas menghasilkan ringkasan dari teks yang lebih panjang.
+Terdapat dua pendekatan:
+1. Extractive: memilih kalimat penting dari teks asli
+2. Abstractive: menghasilkan ringkasan baru menggunakan kata-kata sendiri
+
+--- QUESTION ANSWERING (QA) ---
+Question Answering adalah tugas NLP di mana sistem menjawab pertanyaan berdasarkan konteks atau knowledge base yang diberikan.
+
+Jenis QA:
+- Extractive QA: jawaban diambil langsung dari teks
+- Generative QA: jawaban dihasilkan oleh model
+- Open-domain QA: menjawab pertanyaan umum tanpa konteks spesifik
+
+--- RETRIEVAL AUGMENTED GENERATION (RAG) ---
+RAG adalah teknik yang menggabungkan retrieval (pencarian dokumen relevan) dengan generation (pembuatan teks). Sistem RAG pertama mencari dokumen yang relevan dari knowledge base, lalu menggunakan LLM untuk menghasilkan jawaban berdasarkan dokumen tersebut.
+
+Komponen RAG:
+1. Indexing: dokumen di-embed dan disimpan di vector store
+2. Retrieval: query pengguna di-embed, dokumen paling mirip dicari
+3. Generation: LLM menghasilkan jawaban berdasarkan dokumen yang ditemukan
+
+Keunggulan RAG dibanding LLM biasa: jawaban lebih akurat, berbasis fakta dari dokumen, dan dapat diperbarui tanpa melatih ulang model. RAG juga mengurangi risiko hallucination karena LLM diarahkan menggunakan konteks nyata.
+
+--- LANGCHAIN ---
+LangChain adalah framework open-source untuk membangun aplikasi berbasis LLM. LangChain menyediakan abstraksi dan komponen untuk menghubungkan LLM dengan sumber data eksternal, tools, dan layanan lainnya.
+
+Komponen utama LangChain:
+- LLM/Chat Models: antarmuka ke berbagai model bahasa
+- Prompt Templates: template yang dapat dikustomisasi untuk prompt
+- Chains: urutan komponen yang bekerja bersama
+- Memory: menyimpan konteks percakapan
+- Retrievers: mengambil dokumen relevan dari knowledge base
+- Agents: LLM yang dapat menggunakan tools secara otomatis
+
+--- LANGGRAPH ---
+LangGraph adalah library untuk membangun aplikasi LLM berbasis graph yang stateful dan multi-actor. LangGraph memungkinkan pembuatan alur kerja yang kompleks dengan node dan edge.
+
+Konsep utama LangGraph:
+- StateGraph: graph yang menyimpan state antar node
+- Node: fungsi yang memproses state dan menghasilkan output
+- Edge: koneksi antar node, bisa conditional
+- State: data yang dibawa sepanjang alur kerja
+
+LangGraph sangat berguna untuk membuat agentic workflows, multi-step reasoning, dan sistem yang membutuhkan pengambilan keputusan dinamis.
+
+--- LANGSMITH ---
+LangSmith adalah platform untuk debugging, testing, evaluasi, dan monitoring aplikasi LLM. LangSmith terintegrasi langsung dengan LangChain dan LangGraph.
+
+Fitur LangSmith:
+- Tracing: merekam setiap langkah dalam chain atau graph
+- Debugging: melihat input/output setiap komponen
+- Evaluation: menguji performa sistem secara otomatis
+- Monitoring: memantau penggunaan dan performa di production
+- Feedback: mengumpulkan feedback pengguna untuk evaluasi kualitas jawaban
+
+LangSmith digunakan dengan mengaktifkan environment variable LANGCHAIN_TRACING_V2=true dan mengatur LANGCHAIN_API_KEY. Setiap run otomatis tercatat dan dapat dianalisis di dashboard smith.langchain.com.
+
+--- VECTOR DATABASE ---
+Vector Database adalah database yang dirancang untuk menyimpan dan mencari vektor berdimensi tinggi secara efisien. Digunakan dalam aplikasi RAG untuk menyimpan embedding dokumen.
+
+Contoh vector database: FAISS (Facebook), Chroma, Pinecone, Weaviate, Milvus.
+
+FAISS (Facebook AI Similarity Search) adalah library open-source yang efisien untuk pencarian vektor, cocok digunakan secara lokal tanpa biaya.
+
+--- EMBEDDING MODEL ---
+Embedding model adalah model yang mengkonversi teks menjadi vektor numerik berdimensi tetap yang menangkap makna semantik. Teks dengan makna serupa akan menghasilkan vektor yang berdekatan.
+
+Contoh embedding model:
+- OpenAI text-embedding-ada-002
+- sentence-transformers/all-MiniLM-L6-v2 (gratis, lokal)
+- paraphrase-multilingual-MiniLM-L12-v2 (mendukung Bahasa Indonesia)
+
+--- COSINE SIMILARITY ---
+Cosine Similarity adalah metrik yang mengukur kemiripan antara dua vektor berdasarkan sudut di antara keduanya, bukan jarak absolutnya. Nilainya berkisar antara -1 hingga 1, di mana 1 berarti identik, 0 berarti tidak berkaitan, dan -1 berarti berlawanan.
+
+Dalam konteks NLP dan RAG, cosine similarity digunakan untuk mengukur seberapa mirip vektor embedding sebuah query dengan vektor embedding dokumen-dokumen di knowledge base. Dokumen dengan cosine similarity tertinggi terhadap query dianggap paling relevan.
+
+Rumus: cosine_similarity(A, B) = (A · B) / (||A|| × ||B||)
+
+Alasan cosine similarity lebih sering digunakan daripada Euclidean distance dalam NLP adalah karena ia tidak terpengaruh oleh panjang vektor (panjang dokumen), hanya memperhatikan arah vektor yang merepresentasikan makna.
+
+--- SEMANTIC SEARCH VS KEYWORD SEARCH ---
+Keyword Search (pencarian berbasis kata kunci) bekerja dengan mencocokkan kata secara eksak antara query dan dokumen. Metode ini cepat dan mudah diimplementasikan, namun gagal ketika pengguna menggunakan sinonim atau frasa yang berbeda dari yang ada di dokumen.
+
+Semantic Search (pencarian semantik) bekerja dengan membandingkan makna di balik teks menggunakan embedding. Query dan dokumen dikonversi menjadi vektor, lalu kemiripan diukur menggunakan cosine similarity. Hasilnya lebih relevan karena memahami konteks dan sinonim.
+
+Contoh perbedaan:
+- Query: "cara menghitung kesamaan teks"
+- Keyword search: hanya menemukan dokumen yang mengandung kata "menghitung", "kesamaan", "teks" secara eksak.
+- Semantic search: menemukan dokumen tentang "cosine similarity", "text similarity", atau "vector distance" meskipun kata-katanya berbeda.
+
+Sistem RAG modern menggunakan semantic search sebagai dasar retrieval-nya.
+
+--- CHUNKING STRATEGY ---
+Chunking adalah proses memecah dokumen panjang menjadi potongan-potongan kecil (chunk) sebelum diindeks ke vector store. Strategi chunking sangat mempengaruhi kualitas retrieval dalam sistem RAG.
+
+Jenis-jenis strategi chunking:
+1. Fixed-size chunking: memotong teks berdasarkan jumlah karakter atau kata yang tetap. Sederhana namun bisa memotong di tengah kalimat.
+2. Sentence-based chunking: memotong teks berdasarkan kalimat. Lebih natural namun ukuran chunk tidak seragam.
+3. Paragraph-based chunking: memotong teks berdasarkan paragraf. Mempertahankan ide utuh per paragraf.
+4. Sliding window (overlap): setiap chunk memiliki overlap dengan chunk sebelumnya untuk menjaga konteks di perbatasan.
+
+Chunk overlap adalah teknik menambahkan beberapa karakter atau kalimat yang sama antara chunk berurutan. Tujuannya agar informasi di perbatasan chunk tidak hilang saat retrieval.
+
+Ukuran chunk yang terlalu kecil menghasilkan konteks yang kurang, sedangkan ukuran terlalu besar membuat retrieval kurang presisi. Ukuran ideal biasanya antara 256–512 token tergantung use case.
+
+--- TEXT CLASSIFICATION ---
+Text Classification adalah tugas NLP untuk mengkategorikan teks ke dalam satu atau beberapa kelas yang telah ditentukan. Ini adalah salah satu tugas NLP paling umum dan paling banyak digunakan dalam industri.
+
+Jenis-jenis text classification:
+- Binary classification: dua kelas (misalnya spam/bukan spam)
+- Multi-class classification: lebih dari dua kelas (misalnya kategori berita: olahraga, politik, teknologi)
+- Multi-label classification: satu teks bisa masuk ke beberapa kelas sekaligus
+
+Pendekatan:
+1. Traditional ML: Naive Bayes, SVM, Logistic Regression dengan fitur TF-IDF
+2. Deep Learning: CNN, LSTM untuk klasifikasi teks
+3. Transformer-based: fine-tuning BERT atau model serupa untuk hasil terbaik
+
+Aplikasi nyata: deteksi spam email, klasifikasi tiket customer support, moderasi konten, analisis sentimen.
+
+--- PROMPT ENGINEERING ---
+Prompt Engineering adalah seni dan ilmu merancang instruksi (prompt) yang efektif untuk mengarahkan LLM menghasilkan output yang diinginkan. Kualitas prompt sangat mempengaruhi kualitas jawaban LLM.
+
+Teknik-teknik prompt engineering:
+1. Zero-shot prompting: memberikan instruksi langsung tanpa contoh. Cocok untuk tugas sederhana.
+   Contoh: "Terjemahkan kalimat berikut ke Bahasa Inggris: Saya suka belajar NLP."
+
+2. Few-shot prompting: memberikan beberapa contoh input-output sebelum pertanyaan utama. Membantu LLM memahami format dan ekspektasi jawaban.
+
+3. Chain-of-thought (CoT) prompting: meminta LLM untuk "berpikir langkah demi langkah" sebelum menjawab. Meningkatkan akurasi pada soal-soal yang membutuhkan penalaran.
+   Contoh: "Jawab pertanyaan berikut dan jelaskan langkah-langkah penalaranmu."
+
+4. System prompt: instruksi konteks yang diberikan di awal percakapan untuk mendefinisikan peran dan batasan LLM.
+
+5. Role prompting: meminta LLM mengambil peran tertentu.
+   Contoh: "Kamu adalah dosen NLP yang menjelaskan konsep dengan sederhana."
+
+Prompt yang baik biasanya: spesifik, jelas, menyertakan konteks yang cukup, dan mendefinisikan format output yang diharapkan.
+
+--- ZERO-SHOT DAN FEW-SHOT LEARNING ---
+Zero-shot Learning adalah kemampuan LLM untuk menyelesaikan tugas yang belum pernah dilihat secara eksplisit saat training, hanya berdasarkan instruksi dalam prompt. LLM besar seperti GPT-4 dan Claude memiliki kemampuan zero-shot yang sangat baik.
+
+Contoh zero-shot: "Klasifikasikan apakah kalimat berikut positif atau negatif: 'Makanan di restoran ini sangat lezat.'" — tanpa contoh apapun sebelumnya.
+
+Few-shot Learning adalah pendekatan di mana beberapa contoh (shot) input-output diberikan dalam prompt untuk memandu LLM. Biasanya 1–10 contoh sudah cukup untuk meningkatkan performa secara signifikan.
+
+One-shot: hanya satu contoh diberikan.
+Few-shot: dua hingga sepuluh contoh diberikan.
+
+Perbedaan dengan fine-tuning: few-shot tidak mengubah bobot model, hanya memanfaatkan kemampuan in-context learning LLM melalui prompt. Fine-tuning mengubah bobot model menggunakan dataset pelatihan baru.
+
+--- FINE-TUNING VS RAG ---
+Fine-tuning dan RAG adalah dua pendekatan utama untuk mengkustomisasi perilaku LLM pada domain tertentu. Keduanya memiliki kelebihan dan kekurangan masing-masing.
+
+Fine-tuning:
+- Proses melatih ulang LLM pada dataset spesifik domain untuk mengubah bobot model.
+- Kelebihan: model "menghafal" pengetahuan domain, respons lebih konsisten, tidak perlu retrieval saat inferensi.
+- Kekurangan: mahal secara komputasi, pengetahuan statis (tidak bisa diperbarui tanpa training ulang), risiko catastrophic forgetting (lupa pengetahuan umum).
+- Cocok untuk: mengubah gaya bahasa model, mengajarkan format output khusus, domain dengan data statis.
+
+RAG (Retrieval-Augmented Generation):
+- Proses menambahkan tahap retrieval dokumen sebelum LLM menghasilkan jawaban, tanpa mengubah bobot model.
+- Kelebihan: pengetahuan mudah diperbarui (cukup update knowledge base), transparan (bisa dilihat sumber dokumennya), lebih murah dari fine-tuning.
+- Kekurangan: kualitas jawaban bergantung pada kualitas retrieval, latency lebih tinggi karena ada tahap pencarian.
+- Cocok untuk: knowledge base yang sering berubah, sistem yang butuh transparansi sumber, aplikasi dengan data dokumen besar.
+
+Dalam praktik, kombinasi keduanya (fine-tuning + RAG) sering digunakan untuk hasil terbaik.
+
+--- HALLUCINATION PADA LLM ---
+Hallucination adalah fenomena di mana LLM menghasilkan informasi yang terdengar meyakinkan namun faktanya salah atau tidak ada. Ini adalah salah satu tantangan terbesar dalam penggunaan LLM di dunia nyata.
+
+Jenis-jenis hallucination:
+1. Factual hallucination: model menyebutkan fakta yang salah (tanggal, nama, statistik yang tidak benar).
+2. Source hallucination: model menyebut referensi atau kutipan yang tidak pernah ada.
+3. Reasoning hallucination: model membuat langkah penalaran yang terlihat logis namun keliru.
+
+Penyebab hallucination:
+- LLM dilatih untuk menghasilkan teks yang "masuk akal" secara statistik, bukan selalu yang benar.
+- Pengetahuan model terbatas pada data training (knowledge cutoff).
+- Model tidak selalu "tahu bahwa ia tidak tahu" sesuatu.
+
+Cara mengurangi hallucination:
+1. Gunakan RAG: arahkan LLM menggunakan dokumen faktual sebagai konteks.
+2. Instruksikan model untuk menjawab "saya tidak tahu" jika informasi tidak tersedia.
+3. Tambahkan grounding: minta model mencantumkan sumber dari konteks yang diberikan.
+4. Temperature rendah: setting temperature lebih rendah membuat output lebih deterministik.
+
+--- RLHF (REINFORCEMENT LEARNING FROM HUMAN FEEDBACK) ---
+RLHF adalah teknik pelatihan LLM di mana model dilatih menggunakan feedback dari manusia untuk menghasilkan output yang lebih sesuai, aman, dan bermanfaat. RLHF digunakan oleh OpenAI untuk melatih ChatGPT dan oleh Anthropic untuk Claude.
+
+Tahapan RLHF:
+1. Supervised Fine-tuning (SFT): model dilatih pada demonstrasi jawaban berkualitas tinggi dari manusia.
+2. Reward Model Training: model reward dilatih untuk memprediksi jawaban mana yang lebih disukai manusia, berdasarkan data perbandingan (manusia memilih jawaban A atau B yang lebih baik).
+3. Policy Optimization: LLM dioptimalkan menggunakan algoritma reinforcement learning (biasanya PPO - Proximal Policy Optimization) dengan reward dari reward model.
+
+Tujuan RLHF: membuat LLM lebih helpful (membantu), harmless (tidak berbahaya), dan honest (jujur) — dikenal sebagai HHH alignment.
+
+--- AGENTIC AI DAN TOOL USE ---
+Agentic AI adalah paradigma di mana LLM tidak hanya menjawab pertanyaan, tetapi juga dapat mengambil tindakan, menggunakan tools, dan menyelesaikan tugas multi-langkah secara mandiri.
+
+Konsep utama Agentic AI:
+- Agent: LLM yang dilengkapi dengan tools dan kemampuan mengambil keputusan secara iteratif.
+- Tool Use (Function Calling): kemampuan LLM untuk memanggil fungsi eksternal seperti search engine, kalkulator, database, atau API.
+- ReAct (Reasoning + Acting): pola agent yang bergantian antara berpikir (reasoning) dan bertindak (acting) secara iteratif sampai tugas selesai.
+- Planning: agent merencanakan langkah-langkah yang diperlukan sebelum mengeksekusi.
+
+Contoh tools yang sering digunakan agent:
+- Web search: mencari informasi terkini di internet
+- Code interpreter: menjalankan kode Python
+- Database query: mengambil data dari database
+- Calculator: melakukan perhitungan matematis
+
+LangGraph sangat cocok untuk membangun agentic workflows karena mendukung state management, conditional routing, dan loop yang diperlukan dalam pola agentic.
+
+Perbedaan agent dengan chain biasa: chain memiliki alur tetap dan deterministik, sedangkan agent dapat memutuskan langkah selanjutnya secara dinamis berdasarkan hasil langkah sebelumnya.
+
+--- PIPELINE NLP ---
+Pipeline NLP adalah rangkaian proses yang diterapkan secara berurutan pada teks untuk menghasilkan output yang diinginkan. Setiap tahap dalam pipeline memproses output dari tahap sebelumnya.
+
+Contoh pipeline NLP klasik:
+Raw Text → Tokenisasi → Stopword Removal → Stemming/Lemmatisasi → Feature Extraction (TF-IDF/Embedding) → Model (Klasifikasi/NER/dll) → Output
+
+Contoh pipeline LLM modern:
+User Query → Embedding Query → Retrieval (FAISS) → Augmented Prompt → LLM → Post-processing → Response
+
+Pentingnya pipeline: memisahkan setiap langkah memudahkan debugging, pengujian komponen individual, dan penggantian komponen tanpa merusak keseluruhan sistem.
+
+--- EVALUASI MODEL NLP ---
+Evaluasi adalah proses mengukur seberapa baik performa model NLP pada tugas tertentu. Metrik evaluasi berbeda-beda tergantung jenis tugasnya.
+
+Metrik untuk klasifikasi:
+- Accuracy: persentase prediksi yang benar dari total prediksi.
+- Precision: dari semua yang diprediksi positif, berapa yang benar-benar positif.
+- Recall: dari semua yang sebenarnya positif, berapa yang berhasil dideteksi.
+- F1-Score: rata-rata harmonis precision dan recall, berguna saat data tidak seimbang.
+
+Metrik untuk text generation:
+- BLEU (Bilingual Evaluation Understudy): mengukur kesamaan antara teks yang dihasilkan dengan referensi, sering digunakan untuk machine translation.
+- ROUGE: mengukur overlap n-gram antara ringkasan yang dihasilkan dengan referensi, sering digunakan untuk text summarization.
+- Perplexity: mengukur seberapa "terkejut" model terhadap teks baru. Semakin rendah perplexity, semakin baik model mengenali pola bahasa.
+
+Evaluasi sistem RAG:
+- Faithfulness: apakah jawaban sesuai dengan dokumen yang diambil (tidak hallucinate).
+- Answer Relevance: apakah jawaban relevan dengan pertanyaan.
+- Context Recall: apakah dokumen yang relevan berhasil diambil.
+
+LangSmith memiliki fitur evaluasi otomatis yang dapat mengukur metrik-metrik di atas secara sistematis.
